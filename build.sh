@@ -20,3 +20,5 @@ mkdir -p "$APP/Contents/MacOS"
 cp Info.plist "$APP/Contents/"
 swiftc main.swift -o "$APP/Contents/MacOS/SandboxedWindowMove"
 codesign --force --sign "$SIGN_ID" --entitlements Sandbox.entitlements "$APP"
+
+codesign -d --entitlements - "${APP}"
